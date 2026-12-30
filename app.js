@@ -270,6 +270,46 @@ function renderProgramme(programme) {
   if (target?.classList.contains('category')) target.scrollIntoView();
 }
 
+const crown = document.querySelector('.hero-crown');
+const orbitStars = [...document.querySelectorAll('.hero-crown .orbit-star')];
+if (crown && orbitStars.length) {
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const orbits = orbitStars.map((element) => {
+    const tilt = Number(element.dataset.tilt) * Math.PI / 180;
+    return {
+      element,
+      cx: Number(element.dataset.cx),
+      cy: Number(element.dataset.cy),
+      rx: Number(element.dataset.rx),
+      ry: Number(element.dataset.ry),
+      phase: Number(element.dataset.phase) * Math.PI / 180,
+      cosTilt: Math.cos(tilt),
+      sinTilt: Math.sin(tilt),
+    };
+  });
+  let orbitFrame = 0;
+  function drawOrbit() {
+    orbitFrame = 0;
+    const bounds = crown.getBoundingClientRect();
+    if (bounds.bottom < -40 || bounds.top > innerHeight + 40) return;
+    const turn = reducedMotion.matches ? 0 : scrollY * 0.0055;
+    for (const orbit of orbits) {
+      const angle = orbit.phase + turn;
+      const x = orbit.rx * Math.cos(angle);
+      const y = orbit.ry * Math.sin(angle);
+      const px = orbit.cx + x * orbit.cosTilt - y * orbit.sinTilt;
+      const py = orbit.cy + x * orbit.sinTilt + y * orbit.cosTilt;
+      orbit.element.setAttribute('transform', `translate(${px.toFixed(2)} ${py.toFixed(2)}) rotate(${(angle * 180 / Math.PI).toFixed(2)})`);
+    }
+  }
+  function scheduleOrbit() {
+    if (!orbitFrame) orbitFrame = requestAnimationFrame(drawOrbit);
+  }
+  addEventListener('scroll', scheduleOrbit, { passive: true });
+  reducedMotion.addEventListener?.('change', scheduleOrbit);
+  scheduleOrbit();
+}
+
 try {
   const response = await fetch('./programme.json');
   if (!response.ok) throw new Error('Programme unavailable');

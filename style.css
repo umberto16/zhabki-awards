@@ -49,12 +49,15 @@ a { color: inherit; }
 }
 .wordmark { font-weight: 780; letter-spacing: -.03em; text-decoration: none; }
 .top .wordmark {
-  display: grid;
+  display: inline-flex;
   align-items: center;
+  gap: 8px;
   justify-self: start;
   min-height: 44px;
   font-size: clamp(.875rem, 4vw - .35rem, 1.25rem);
+  white-space: nowrap;
 }
+.wordmark-crown { width: 23px; height: auto; flex: none; color: var(--accent); }
 .nav-link {
   display: grid;
   align-items: center;
@@ -135,6 +138,26 @@ a { color: inherit; }
   border: 0;
 }
 .hero-art { display: block; width: min(100%, 495px); height: auto; margin: -8px auto 0; }
+.hero-crown { overflow: visible; }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .crown-star {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: crown-star-shine 3.4s ease-in-out infinite;
+  }
+  .orbit-star:nth-child(2) .crown-star { animation-duration: 4.2s; animation-delay: -1.2s; }
+  .orbit-star:nth-child(3) .crown-star { animation-duration: 2.8s; animation-delay: -.7s; }
+  .crown-spark { animation: crown-spark-shine 3.6s ease-in-out infinite; }
+  .crown-spark.spark-late { animation-duration: 2.9s; animation-delay: -1.3s; }
+  @keyframes crown-star-shine {
+    0%, 100% { opacity: .5; transform: scale(.84) rotate(-5deg); }
+    50% { opacity: 1; transform: scale(1.12) rotate(5deg); }
+  }
+  @keyframes crown-spark-shine {
+    0%, 100% { opacity: .35; }
+    50% { opacity: 1; }
+  }
+}
 
 .programme { padding-block: clamp(34px, 5vw, 72px); }
 .programme::before { background: var(--surface); }
@@ -404,4 +427,15 @@ body:has(.photo-viewer[open]) { overflow: hidden; }
   .nav-link { grid-area: nav; }
   .header-cta { grid-area: cta; justify-self: center; }
   :root { --header-height: 6.5rem; }
+}
+@media (max-width: 400px) {
+  .top .wordmark { gap: 5px; font-size: .8125rem; }
+  .wordmark-crown { width: 19px; }
+  .nav-link { font-size: .8125rem; }
+}
+@media (max-width: 340px) {
+  .top-inner { gap: 2px 8px; }
+  .top .wordmark { gap: 3px; font-size: .75rem; }
+  .wordmark-crown { width: 15px; }
+  .nav-link { font-size: .75rem; }
 }

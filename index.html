@@ -11,7 +11,7 @@
 <body>
   <header class="top">
     <div class="wrap top-inner">
-      <a class="wordmark" href="./">Жабки Awards</a>
+      <a class="wordmark" href="./"><svg class="wordmark-crown" viewBox="0 0 32 26" aria-hidden="true" focusable="false"><path d="M3 22 1 8l8 5 7-10 7 10 8-5-2 14c-6 2-20 2-26 0Z" fill="currentColor"/><path d="M10 18c4 1.7 8 1.7 12 0" fill="none" stroke="var(--navy)" stroke-width="1.5" stroke-linecap="round"/></svg><span>Жабки Awards</span></a>
       <a class="nav-link" href="#nominees">Номинанты</a>
       <a class="header-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSeiVqIP7Y6vbR4MS-3V9AkC3GKMLUPExEb35Y0XRZnP_QiFtQ/viewform?usp=dialog" target="_blank" rel="noopener noreferrer">Проголосовать<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3h8v8M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> — Google Форма откроется в новой вкладке</span></a>
     </div>
@@ -22,7 +22,61 @@
         <h1 id="page-title">Жабки Awards</h1>
         <p>Люди, мемы и истории, которые сделали наш 2026-й.</p>
         <a class="hero-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSeiVqIP7Y6vbR4MS-3V9AkC3GKMLUPExEb35Y0XRZnP_QiFtQ/viewform?usp=dialog" target="_blank" rel="noopener noreferrer">Проголосовать<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3h8v8M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> — Google Форма откроется в новой вкладке</span></a>
-        <img class="hero-art" src="./trophy.svg" alt="" width="640" height="320">
+        <svg class="hero-art hero-crown" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" fill="none" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="crown-orbit" x1="42" y1="250" x2="602" y2="71" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#a2b9e3" stop-opacity=".06"/>
+              <stop offset=".53" stop-color="#c9dbfd" stop-opacity=".8"/>
+              <stop offset="1" stop-color="#a2b9e3" stop-opacity=".18"/>
+            </linearGradient>
+            <linearGradient id="crown-metal" x1="181" y1="108" x2="470" y2="231" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#738ebf"/>
+              <stop offset=".19" stop-color="#e0ecff"/>
+              <stop offset=".35" stop-color="#9fbce9"/>
+              <stop offset=".55" stop-color="#425d8d"/>
+              <stop offset=".70" stop-color="#e8f2ff"/>
+              <stop offset=".86" stop-color="#809dcb"/>
+              <stop offset="1" stop-color="#314773"/>
+            </linearGradient>
+            <linearGradient id="crown-rim" x1="193" y1="80" x2="465" y2="235" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#f2f6ff"/>
+              <stop offset=".5" stop-color="#86a5d7"/>
+              <stop offset="1" stop-color="#e0ebff"/>
+            </linearGradient>
+            <pattern id="crown-marks" width="8" height="8" patternUnits="userSpaceOnUse">
+              <path d="M4 3v2" stroke="#b6c5de" stroke-opacity=".3"/>
+            </pattern>
+          </defs>
+          <path d="M61 194c36-76 209-131 375-139 61-3 112 4 144 20-40 68-203 123-376 140-68 7-116 0-143-21Z" fill="url(#crown-marks)"/>
+          <ellipse cx="320" cy="159" rx="268" ry="71" transform="rotate(-10 320 159)" stroke="url(#crown-orbit)"/>
+          <ellipse cx="322" cy="166" rx="297" ry="90" transform="rotate(-10 322 166)" stroke="url(#crown-orbit)" opacity=".55"/>
+          <path d="M75 186c42-46 171-82 304-107 74-14 145-17 192-11M92 235c64 18 174 8 299-21 94-22 164-48 200-77" stroke="url(#crown-orbit)" stroke-dasharray="1 6" stroke-linecap="round"/>
+          <g class="orbit-stars">
+            <g class="orbit-star" data-cx="320" data-cy="159" data-rx="268" data-ry="71" data-phase="240" data-tilt="-10" transform="translate(177.36 121.72) rotate(240)">
+              <g class="crown-star"><path transform="scale(1.05)" d="M-19 0c13-2 17-6 19-19 2 13 6 17 19 19-13 2-17 6-19 19-2-13-6-17-19-19Z" fill="#e0ebff"/></g>
+            </g>
+            <g class="orbit-star" data-cx="320" data-cy="159" data-rx="268" data-ry="71" data-phase="35" data-tilt="-10" transform="translate(543.27 160.98) rotate(35)">
+              <g class="crown-star"><path transform="scale(1.2)" d="M-19 0c13-2 17-6 19-19 2 13 6 17 19 19-13 2-17 6-19 19-2-13-6-17-19-19Z" fill="#e0ebff"/></g>
+            </g>
+            <g class="orbit-star" data-cx="320" data-cy="159" data-rx="268" data-ry="71" data-phase="300" data-tilt="-10" transform="translate(441.29 75.18) rotate(300)">
+              <g class="crown-star"><path transform="scale(.58)" d="M-19 0c13-2 17-6 19-19 2 13 6 17 19 19-13 2-17 6-19 19-2-13-6-17-19-19Z" fill="#e0ebff"/></g>
+            </g>
+          </g>
+          <g transform="rotate(-9 320 164)" stroke-linejoin="round">
+            <path d="m189 121 77 50 54-91 54 91 77-50-35 106c-25 34-167 34-192 0Z" transform="translate(0 11)" fill="#1b2f52" stroke="#101f3c" stroke-width="8"/>
+            <path d="m189 121 77 50 54-91 54 91 77-50-35 106c-25 34-167 34-192 0Z" fill="url(#crown-metal)" stroke="url(#crown-rim)" stroke-width="3"/>
+            <path d="m205 142 65 42 50-83 50 83 65-42-25 72c-35 17-145 17-180 0Z" fill="#2a436b" fill-opacity=".45" stroke="url(#crown-rim)" stroke-opacity=".9"/>
+            <path d="m320 121 21 41-21 40-21-40Z" fill="#c9dbfd" stroke="#f2f6ff"/>
+            <path d="m320 121 7 42 14-1-21 40-21-40 28 1Z" fill="#5674a7"/>
+            <path d="m242 184 14 5 4 13-14-4Zm156 0-14 5-4 13 14-4Z" fill="#e0ebff"/>
+            <path d="M225 218c34 22 156 22 190 0l-4 13c-36 23-146 23-182 0Z" fill="#526e9e" stroke="url(#crown-rim)"/>
+            <circle cx="189" cy="121" r="7" fill="url(#crown-metal)" stroke="#f2f6ff"/>
+            <circle cx="320" cy="80" r="10" fill="url(#crown-metal)" stroke="#f2f6ff"/>
+            <circle cx="451" cy="121" r="7" fill="url(#crown-metal)" stroke="#f2f6ff"/>
+          </g>
+          <path class="crown-spark" d="M81 224h12m-6-6v12" stroke="#a8bfe9"/>
+          <path class="crown-spark spark-late" d="M557 124h12m-6-6v12" stroke="#a8bfe9"/>
+        </svg>
       </div>
     </section>
     <section class="programme" id="nominees" aria-labelledby="programme-title">
