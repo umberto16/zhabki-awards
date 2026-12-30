@@ -109,6 +109,90 @@ function nameCard(name, artwork) {
   return item;
 }
 
+function createCarousel(gallery, title) {
+  gallery.classList.add('carousel-track');
+  const carousel = el('div', '', 'carousel');
+  carousel.setAttribute('role', 'region');
+  carousel.setAttribute('aria-roledescription', 'карусель');
+  carousel.setAttribute('aria-label', `Фото: ${title}`);
+
+  const footer = el('div', '', 'carousel-footer');
+  const previous = el('button', '‹', 'carousel-button');
+  previous.type = 'button';
+  previous.setAttribute('aria-label', `Предыдущие фото: ${title}`);
+  const next = el('button', '›', 'carousel-button');
+  next.type = 'button';
+  next.setAttribute('aria-label', `Следующие фото: ${title}`);
+  const position = el('p', '', 'carousel-status');
+  footer.append(previous, position, next);
+  carousel.append(gallery, footer);
+
+  const items = [...gallery.children];
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let pending = 0;
+
+  const measure = () => {
+    const width = items[0]?.getBoundingClientRect().width || 0;
+    const space = parseFloat(getComputedStyle(gallery).columnGap) || 0;
+    const step = width + space;
+    const visible = step > 0
+      ? Math.max(1, Math.floor((gallery.clientWidth + space + 0.5) / step))
+      : 1;
+    return { step, visible, maxScroll: Math.max(0, gallery.scrollWidth - gallery.clientWidth) };
+  };
+
+  function update() {
+    pending = 0;
+    if (!items.length) return;
+    const { step, visible, maxScroll } = measure();
+    footer.hidden = maxScroll < 2;
+    if (footer.hidden) return;
+    const maxStart = Math.max(0, items.length - visible);
+    const start = step > 0 ? Math.min(maxStart, Math.max(0, Math.round(gallery.scrollLeft / step))) : 0;
+    previous.disabled = gallery.scrollLeft <= 1;
+    next.disabled = gallery.scrollLeft >= maxScroll - 1;
+    const box = gallery.getBoundingClientRect();
+    const inset = parseFloat(getComputedStyle(gallery).paddingLeft) || 0;
+    let first = -1;
+    let last = -1;
+    for (const [index, item] of items.entries()) {
+      const rect = item.getBoundingClientRect();
+      if (rect.left >= box.left + inset - 1 && rect.right <= box.right - inset + 1) {
+        if (first < 0) first = index;
+        last = index;
+      }
+    }
+    if (first < 0) {
+      first = start;
+      last = Math.min(items.length - 1, start + visible - 1);
+    }
+    position.textContent = `${first + 1}–${last + 1} из ${items.length}`;
+  }
+
+  function schedule() {
+    if (!pending) pending = requestAnimationFrame(update);
+  }
+
+  function move(direction) {
+    const { step, visible, maxScroll } = measure();
+    if (step <= 0 || maxScroll < 2) return;
+    const maxStart = Math.max(0, items.length - visible);
+    const start = Math.min(maxStart, Math.max(0, Math.round(gallery.scrollLeft / step)));
+    const target = Math.min(maxStart, Math.max(0, start + direction * visible));
+    gallery.scrollTo({
+      left: Math.min(maxScroll, target * step),
+      behavior: reduceMotion.matches ? 'auto' : 'smooth',
+    });
+  }
+
+  previous.addEventListener('click', () => move(-1));
+  next.addEventListener('click', () => move(1));
+  gallery.addEventListener('scroll', schedule, { passive: true });
+  if ('ResizeObserver' in window) new ResizeObserver(schedule).observe(gallery);
+  requestAnimationFrame(update);
+  return carousel;
+}
+
 function prepareReveals(galleries) {
   if (!('IntersectionObserver' in window) || !matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
   const observer = new IntersectionObserver((entries) => {
@@ -161,8 +245,7 @@ function renderProgramme(programme) {
       gallery.append(...nominees.map((nominee) => nomineeCard(nominee, photos, nominee.photo ? position++ : -1)));
     }
     const layout = el('div', '', 'category-layout');
-    if (!textOnly) layout.style.setProperty('--nominee-count', gallery.childElementCount);
-    layout.append(header, gallery);
+    layout.append(header, textOnly ? gallery : createCarousel(gallery, title));
     section.append(layout);
     galleries.push(gallery);
     return section;

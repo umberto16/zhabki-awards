@@ -85,6 +85,7 @@ a { color: inherit; }
 
 .programme { padding-block: clamp(34px, 5vw, 72px); }
 .programme::before { background: var(--surface); }
+.programme > .wrap { container: programme / inline-size; }
 .programme h2, .category h3 {
   margin: 0;
   font-size: var(--text-heading);
@@ -121,28 +122,11 @@ a { color: inherit; }
   border-top: 1px solid var(--rule);
   padding-block: clamp(20px, 3vw, 40px);
   scroll-margin-top: 12px;
-  container: nomination / inline-size;
 }
 .category-layout {
-  --card-gap: clamp(10px, 2vw, 16px);
-  --columns: 1;
-  --row-size: min(var(--columns), var(--nominee-count, 1));
-  --card-max-width: 420px;
-  --row-max-width: calc(var(--row-size) * var(--card-max-width) + (var(--row-size) - 1) * var(--card-gap));
-  width: min(100%, 930px);
+  width: 100%;
   margin-inline: auto;
 }
-.category-layout:has(> .nominee-list:not(.text-nominees)) {
-  max-width: var(--row-max-width);
-}
-@container nomination (width >= 422px) { .category-layout { --columns: 2; --card-max-width: 300px; } }
-@container nomination (width >= 494px) { .category-layout { --columns: 3; } }
-@container nomination (width >= 566px) { .category-layout { --columns: 4; } }
-@container nomination (width >= 638px) { .category-layout { --columns: 5; } }
-@container nomination (width >= 710px) { .category-layout { --columns: 6; } }
-@container nomination (width >= 782px) { .category-layout { --columns: 7; } }
-@container nomination (width >= 854px) { .category-layout { --columns: 8; } }
-@container nomination (width >= 926px) { .category-layout { --columns: 9; } }
 .category-head {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
@@ -154,20 +138,58 @@ a { color: inherit; }
 .category.finale::before { background: var(--raised); }
 .category.finale .nominee-art:not(img) { background: var(--surface); }
 .nominee-list {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--card-gap);
   margin: clamp(16px, 3vw, 28px) 0 0;
   padding: 0;
   list-style: none;
 }
+.carousel { min-width: 0; }
+.carousel-track {
+  --visible: 1;
+  --card-gap: 12px;
+  --peek: 24px;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: var(--card-gap);
+  width: calc(100% + 12px);
+  margin: clamp(16px, 3vw, 28px) -6px 0;
+  padding: 6px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 6px;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: none;
+}
+.carousel-track::-webkit-scrollbar { display: none; }
+@container programme (width >= 560px) {
+  .carousel-track { --visible: 2; --card-gap: 16px; --peek: 40px; }
+}
+@container programme (width >= 860px) {
+  .carousel-track { --visible: 3; }
+}
+.carousel-track > .nominee {
+  flex: 0 0 calc((100% - var(--visible) * var(--card-gap) - var(--peek)) / var(--visible));
+  max-width: 380px;
+  scroll-snap-align: start;
+}
+.carousel-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 4px;
+}
+.carousel-status {
+  min-width: 13ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
 .nominee {
   min-width: 0;
   text-align: center;
-}
-.nominee-list:not(.text-nominees) > .nominee {
-  flex: 0 0 calc((100% - (var(--row-size) - 1) * var(--card-gap)) / var(--row-size));
 }
 .nominee-art {
   display: block;
@@ -251,7 +273,8 @@ body:has(.photo-viewer[open]) { overflow: hidden; }
 }
 .viewer-stage img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .viewer-controls { justify-content: center; color: var(--muted); font-variant-numeric: tabular-nums; }
-.viewer-button {
+.viewer-button,
+.carousel-button {
   flex: none;
   padding: 0;
   width: 44px;
@@ -263,7 +286,9 @@ body:has(.photo-viewer[open]) { overflow: hidden; }
   font: 1.5rem/1 var(--sans);
   cursor: pointer;
 }
-.viewer-button:hover { background: var(--raised); }
+.viewer-button:hover,
+.carousel-button:not(:disabled):hover { background: var(--raised); }
+.carousel-button:disabled { opacity: .35; cursor: not-allowed; }
 
 .footer-inner { flex-wrap: wrap; padding-block: 16px; }
 .footer-caption { color: var(--muted); }
