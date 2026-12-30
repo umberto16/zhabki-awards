@@ -1,0 +1,397 @@
+{
+  "programme": [
+    {
+      "id": "debt",
+      "title": "Должник года",
+      "description": "Кто чаще всех говорил «скину позже»?",
+      "nominees": [
+        {
+          "id": "sergey",
+          "name": "Сергей",
+          "photo": "sergey.webp"
+        },
+        {
+          "id": "hilko",
+          "name": "Егор Хилько",
+          "photo": "hilko.webp"
+        },
+        {
+          "id": "nikita",
+          "name": "Никита",
+          "photo": "nikita.webp"
+        }
+      ]
+    },
+    {
+      "id": "meme",
+      "title": "Мем года",
+      "description": "Шутка, которую весь чат подхватил.",
+      "nominees": [
+        {
+          "id": "nikita",
+          "name": "Никита",
+          "photo": "nikita.webp"
+        },
+        {
+          "id": "hilkos-underpants",
+          "name": "Трусы Хилько",
+          "photo": "hilko_pants.webp"
+        },
+        {
+          "id": "natashas-tooth",
+          "name": "Наташин зуб",
+          "photo": "natasha3.webp"
+        },
+        {
+          "id": "arina",
+          "name": "Арина",
+          "photo": "arina.webp"
+        },
+        {
+          "id": "masyana",
+          "name": "Масяня",
+          "photo": "masyana.webp"
+        },
+        {
+          "id": "matvey",
+          "name": "Матвей",
+          "photo": "matvey.webp"
+        }
+      ]
+    },
+    {
+      "id": "driver",
+      "title": "Водитель года",
+      "description": "Кто запомнился за рулём в этом году?",
+      "nominees": [
+        {
+          "id": "egor",
+          "name": "Егор",
+          "photo": "driver-egor.webp"
+        },
+        {
+          "id": "sergey",
+          "name": "Сергей",
+          "photo": "driver-sergey.webp"
+        },
+        {
+          "id": "natasha",
+          "name": "Наташка",
+          "photo": "driver-natasha.webp"
+        },
+        {
+          "id": "hilko",
+          "name": "Хилько",
+          "photo": "driver-hilko.webp"
+        },
+        {
+          "id": "maks",
+          "name": "Макс",
+          "photo": "driver-maks.webp"
+        }
+      ]
+    },
+    {
+      "id": "fashion",
+      "title": "Фешн-демон года",
+      "description": "Кто превращал любой выход в показ?",
+      "nominees": [
+        {
+          "id": "nikita",
+          "name": "Никита",
+          "photo": "nikita.webp"
+        },
+        {
+          "id": "fedya",
+          "name": "Федя",
+          "photo": "fedya.webp"
+        },
+        {
+          "id": "stepa",
+          "name": "Стёпа",
+          "photo": "stepa.webp"
+        }
+      ]
+    },
+    {
+      "id": "couple",
+      "title": "Пара года",
+      "description": "Дуэт, без которого этот год был бы другим.",
+      "nominees": [
+        {
+          "id": "stepa-nastya",
+          "name": "Стёпа и Настя",
+          "photo": "stepanastya.webp"
+        },
+        {
+          "id": "sergey-corolla",
+          "name": "Серёжа и Corolla 063",
+          "photo": "sergeycorolla.webp"
+        },
+        {
+          "id": "fedya-polina",
+          "name": "Федя и Полина",
+          "photo": "fedyapolina.webp"
+        },
+        {
+          "id": "matvey-varya",
+          "name": "Матвей и Варя",
+          "photo": "matveyvarya.webp"
+        },
+        {
+          "id": "maks-lida",
+          "name": "Максим и Лида",
+          "photo": "makslida.webp"
+        },
+        {
+          "id": "arina-natasha",
+          "name": "Арина и Наташа",
+          "photo": "arinanatasha.webp"
+        }
+      ]
+    },
+    {
+      "id": "party",
+      "title": "Синяк года",
+      "description": "Кто громче всех говорил «по последней»?",
+      "nominees": [
+        {
+          "id": "egor",
+          "name": "Егор",
+          "photo": "egor.webp"
+        },
+        {
+          "id": "hilko",
+          "name": "Егор Хилько",
+          "photo": "hilko.webp"
+        },
+        {
+          "id": "sergey",
+          "name": "Сергей",
+          "photo": "sergey.webp"
+        },
+        {
+          "id": "nikita",
+          "name": "Никита",
+          "photo": "nikita.webp"
+        },
+        {
+          "id": "natasha",
+          "name": "Наташа",
+          "photo": "natasha.webp"
+        }
+      ]
+    },
+    {
+      "id": "event",
+      "title": "Ивент года",
+      "description": "Лучшая тусовка или место, куда хочется вернуться.",
+      "nominees": [
+        {
+          "id": "new-year-at-stepas",
+          "name": "НГ у Стёпы"
+        },
+        {
+          "id": "natashas-parties",
+          "name": "Вечеринки у Наташки"
+        },
+        {
+          "id": "house-party",
+          "name": "Тусовка в доме проституток"
+        },
+        {
+          "id": "bus-house",
+          "name": "Дом с автобусом"
+        },
+        {
+          "id": "billiards-house",
+          "name": "Дом с бильярдом"
+        },
+        {
+          "id": "club",
+          "name": "Клубклубклубклуб"
+        }
+      ]
+    },
+    {
+      "id": "moment",
+      "title": "Событие года",
+      "description": "Что произошло в этом году и запомнилось больше всего?",
+      "nominees": [
+        {
+          "id": "zhenya-returned",
+          "name": "Великое возвращение великого Жени"
+        },
+        {
+          "id": "natasha-licence",
+          "name": "Наташа получила права"
+        },
+        {
+          "id": "maks-licence",
+          "name": "Макс получил права"
+        },
+        {
+          "id": "hilko-expulsion",
+          "name": "Отчисление Хилько"
+        },
+        {
+          "id": "anton-transformation",
+          "name": "Преображение Антона"
+        }
+      ]
+    },
+    {
+      "id": "freshman",
+      "title": "Прорыв года",
+      "description": "Чей прорыв мы точно запомним?",
+      "nominees": [
+        {
+          "id": "zhenya",
+          "name": "Женя",
+          "photo": "zhenya.webp"
+        },
+        {
+          "id": "masyana",
+          "name": "Масяня",
+          "photo": "masyana.webp"
+        },
+        {
+          "id": "maks",
+          "name": "Макс",
+          "photo": "maks.webp"
+        },
+        {
+          "id": "anton",
+          "name": "Антон",
+          "photo": "anton.webp"
+        }
+      ]
+    },
+    {
+      "id": "energy",
+      "title": "Завоз года",
+      "description": "Кто принёс в компанию больше всего движухи?",
+      "nominees": [
+        {
+          "id": "hilko-sauna",
+          "name": "Хилько в бане"
+        },
+        {
+          "id": "natasha-tooth",
+          "name": "Наташа сломала зуб"
+        },
+        {
+          "id": "egor-story",
+          "name": "Егора избила женщина"
+        },
+        {
+          "id": "arina-story",
+          "name": "Арина стрипуха"
+        },
+        {
+          "id": "kostya",
+          "name": "Костя...."
+        }
+      ]
+    },
+    {
+      "id": "queen",
+      "title": "Жабки Queen",
+      "description": "Номинантки на первую корону премии.",
+      "nominees": [
+        {
+          "id": "masyana",
+          "name": "Масяня",
+          "photo": "masyana.webp"
+        },
+        {
+          "id": "arina",
+          "name": "Арина Монастырёва",
+          "photo": "arina.webp"
+        },
+        {
+          "id": "nastya",
+          "name": "Настя",
+          "photo": "nastya.webp"
+        },
+        {
+          "id": "alisa",
+          "name": "Алиса",
+          "photo": "alisa.webp"
+        },
+        {
+          "id": "natasha",
+          "name": "Наташа",
+          "photo": "natasha.webp"
+        },
+        {
+          "id": "varya",
+          "name": "Варя",
+          "photo": "varya.webp"
+        },
+        {
+          "id": "polina",
+          "name": "Полина",
+          "photo": "polina.webp"
+        },
+        {
+          "id": "lida",
+          "name": "Лида",
+          "photo": "lida.webp"
+        }
+      ]
+    },
+    {
+      "id": "king",
+      "title": "Жабки King",
+      "description": "Номинанты на главную корону премии.",
+      "nominees": [
+        {
+          "id": "sergey",
+          "name": "Сергей",
+          "photo": "sergey.webp"
+        },
+        {
+          "id": "nikita",
+          "name": "Никита",
+          "photo": "nikita.webp"
+        },
+        {
+          "id": "maks",
+          "name": "Макс",
+          "photo": "maks.webp"
+        },
+        {
+          "id": "egor",
+          "name": "Егор",
+          "photo": "egor.webp"
+        },
+        {
+          "id": "hilko",
+          "name": "Егор Хилько",
+          "photo": "hilko.webp"
+        },
+        {
+          "id": "matvey",
+          "name": "Матвей",
+          "photo": "matvey.webp"
+        },
+        {
+          "id": "stepa",
+          "name": "Стёпа",
+          "photo": "stepa.webp"
+        },
+        {
+          "id": "fedya",
+          "name": "Федя",
+          "photo": "fedya.webp"
+        },
+        {
+          "id": "zhenya",
+          "name": "Женя",
+          "photo": "zhenya.webp"
+        }
+      ]
+    }
+  ]
+}

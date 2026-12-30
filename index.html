@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08142b">
+  <title>Жабки Awards 2026 | Номинанты</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="wordmark" href="./">Жабки Awards</a>
+      <a class="nav-link" href="#nominees">Номинанты</a>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <div class="wrap hero-inner">
+        <h1 id="page-title">Жабки Awards</h1>
+        <p>Люди, мемы и истории, которые сделали наш 2026-й.</p>
+        <img class="hero-art" src="./trophy.svg" alt="" width="640" height="320">
+      </div>
+    </section>
+    <section class="programme" id="nominees" aria-labelledby="programme-title">
+      <div class="wrap">
+        <h2 id="programme-title">Номинанты</h2>
+        <p id="programme-status" role="status">Загружаем программу…</p>
+        <p id="photo-hint" hidden>Нажми на фото, чтобы открыть его и пролистать снимки номинации.</p>
+        <noscript><p>Чтобы увидеть номинантов, включи JavaScript.</p></noscript>
+        <nav class="programme-index" id="programme-index" aria-label="Перейти к номинации" hidden><ul></ul></nav>
+        <div class="programme-list" id="nomination-list"></div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span class="wordmark">Жабки Awards</span>
+      <span class="footer-caption">Премия для своих, 2026</span>
+      <label class="snow-control"><input id="snow-enabled" type="checkbox" checked> Показывать снег</label>
+    </div>
+  </footer>
+
+  <dialog class="photo-viewer" id="photo-viewer" aria-labelledby="photo-title">
+    <div class="viewer-header">
+      <h2 id="photo-title" aria-live="polite"></h2>
+      <button class="viewer-button" type="button" id="photo-close" aria-label="Закрыть фото" autofocus>×</button>
+    </div>
+    <div class="viewer-stage">
+      <img id="photo-full" alt="">
+      <p id="photo-error" role="status" hidden>Не удалось загрузить фото.</p>
+    </div>
+    <div class="viewer-controls" id="photo-controls">
+      <button class="viewer-button" type="button" id="photo-prev" aria-label="Предыдущее фото">‹</button>
+      <span id="photo-count"></span>
+      <button class="viewer-button" type="button" id="photo-next" aria-label="Следующее фото">›</button>
+    </div>
+  </dialog>
+
+  <div class="snow" aria-hidden="true">
+    <svg class="snow-sheet">
+      <defs>
+        <pattern id="snow-tile" width="360" height="480" patternUnits="userSpaceOnUse" fill="currentColor">
+          <g opacity=".34">
+            <circle cx="23" cy="12" r="1"/>
+            <circle cx="161" cy="42" r="1.25"/>
+            <circle cx="304" cy="79" r="1"/>
+            <circle cx="88" cy="135" r="1"/>
+            <circle cx="231" cy="173" r="1.25"/>
+            <circle cx="35" cy="252" r="1.15"/>
+            <circle cx="157" cy="285" r="1"/>
+            <circle cx="334" cy="319" r="1.25"/>
+            <circle cx="95" cy="384" r="1.15"/>
+            <circle cx="245" cy="451" r="1"/>
+          </g>
+          <g opacity=".54">
+            <circle cx="287" cy="25" r="1.7"/>
+            <circle cx="44" cy="83" r="1.55"/>
+            <circle cx="346" cy="177" r="1.6"/>
+            <circle cx="128" cy="218" r="1.8"/>
+            <circle cx="274" cy="269" r="1.5"/>
+            <circle cx="193" cy="351" r="1.75"/>
+            <circle cx="15" cy="420" r="1.65"/>
+            <circle cx="312" cy="407" r="1.6"/>
+          </g>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#snow-tile)"/>
+    </svg>
+  </div>
+
+  <template id="preview-portrait">
+    <svg class="nominee-art preview-art" viewBox="0 0 240 300" aria-hidden="true">
+      <g class="preview-lines" fill="none">
+        <circle cx="120" cy="142" r="85"/>
+        <circle cx="120" cy="142" r="69"/>
+        <path d="M37 142h15m136 0h15M120 59v14m0 138v14"/>
+      </g>
+      <path class="preview-silhouette" d="M120 88a32 32 0 1 1 0 64 32 32 0 0 1 0-64Zm0 75c31 0 57 20 57 44v11H63v-11c0-24 26-44 57-44Z"/>
+    </svg>
+  </template>
+</body>
+</html>
