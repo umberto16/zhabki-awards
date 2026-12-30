@@ -138,17 +138,28 @@ function createCarousel(gallery, title) {
     const visible = step > 0
       ? Math.max(1, Math.floor((gallery.clientWidth + space + 0.5) / step))
       : 1;
-    return { step, visible, maxScroll: Math.max(0, gallery.scrollWidth - gallery.clientWidth) };
+    return { step, visible };
   };
 
   function update() {
     pending = 0;
     if (!items.length) return;
-    const { step, visible, maxScroll } = measure();
-    footer.hidden = maxScroll < 2;
-    if (footer.hidden) return;
+    const { step, visible } = measure();
+    const scrollable = items.length > visible;
+    carousel.classList.toggle('is-scrollable', scrollable);
+    footer.hidden = !scrollable;
+    const layout = gallery.closest('.category-layout');
+    if (!scrollable) {
+      const firstRect = items[0].getBoundingClientRect();
+      const layoutLeft = layout.getBoundingClientRect().left;
+      const offset = Math.max(0, Math.round(firstRect.left - layoutLeft));
+      layout.style.setProperty('--header-offset', `${offset}px`);
+      return;
+    }
+    layout.style.removeProperty('--header-offset');
     const maxStart = Math.max(0, items.length - visible);
     const start = step > 0 ? Math.min(maxStart, Math.max(0, Math.round(gallery.scrollLeft / step))) : 0;
+    const maxScroll = Math.max(0, gallery.scrollWidth - gallery.clientWidth);
     previous.disabled = gallery.scrollLeft <= 1;
     next.disabled = gallery.scrollLeft >= maxScroll - 1;
     const box = gallery.getBoundingClientRect();
@@ -174,7 +185,8 @@ function createCarousel(gallery, title) {
   }
 
   function move(direction) {
-    const { step, visible, maxScroll } = measure();
+    const { step, visible } = measure();
+    const maxScroll = Math.max(0, gallery.scrollWidth - gallery.clientWidth);
     if (step <= 0 || maxScroll < 2) return;
     const maxStart = Math.max(0, items.length - visible);
     const start = Math.min(maxStart, Math.max(0, Math.round(gallery.scrollLeft / step)));
